@@ -176,6 +176,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Meet AI - Customize Meeting with a AI Agent",
+    description:
+      "A full-stack SaaS AI Agent Platform for managing AI agents and video meetings, featuring real-time calls, authentication, automated transcripts, and AI-powered meeting summaries.",
+    image: "./meetai.jpg",
+    tags: ["NextJS", "React", "TypeScript", "Drizzle ORM", "PostgreSQL (Neon)", "Better Auth"],
+    liveUrl: "https://meetai-agents-beta.vercel.app/",
+    githubUrl: "https://github.com/JanadaJayathilaka/meetai-agents",
+    color: "hsl(45, 90%, 55%)",
+  },
+
+  {
     title: "Text to Speech AI SaaS",
     description:
       "ElevenLabs Text-to-Speech AI SaaS built with React, Node.js, and MongoDB, offering natural voice generation and customization options.",
