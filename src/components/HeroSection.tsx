@@ -20,6 +20,7 @@ import {
 import profileImg from "@/assets/profile-photo.jpg";
 import { personalInfo } from "@/data/portfolio-data";
 import { MagneticWrapper } from "@/components/motion/MotionPrimitives";
+import { MediumIcon } from "@/components/icons/MediumIcon";
 
 const HeroSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -237,6 +238,17 @@ const HeroSection = () => {
                   className="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-cyan-400/50 transition-all duration-300"
                 >
                   <Linkedin size={19} />
+                </a>
+              </MagneticWrapper>
+              <MagneticWrapper strength={0.3}>
+                <a
+                  href={personalInfo.socialLinks.medium}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Medium"
+                  className="w-12 h-12 rounded-xl glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-emerald-400/50 transition-all duration-300"
+                >
+                  <MediumIcon size={20} />
                 </a>
               </MagneticWrapper>
             </div>

@@ -17,6 +17,7 @@ export const personalInfo = {
   socialLinks: {
     github: "https://github.com/JanadaJayathilaka",
     linkedin: "https://www.linkedin.com/in/janada-jayathilaka/",
+    medium: "https://medium.com/@janadajayathilaka123",
     // twitter: "https://twitter.com/yourusername",
   },
 };
@@ -185,6 +186,19 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    title: "Meet AI - Customize Meeting with a AI Agent",
+    description:
+      "A full-stack SaaS AI Agent Platform for managing AI agents and video meetings, featuring real-time calls, authentication, automated transcripts, and AI-powered meeting summaries.",
+    image: "./meetai.jpg",
+    tags: ["NextJS", "React", "TypeScript", "Drizzle ORM", "PostgreSQL (Neon)", "Better Auth"],
+    category: "ai",
+    featured: true,
+    liveUrl: "https://meetai-agents-beta.vercel.app/",
+    githubUrl: "https://github.com/JanadaJayathilaka/meetai-agents",
+    color: "hsl(263, 90%, 66%)",
+  },
+
   {
     title: "Meet AI - Customize Meeting with a AI Agent",
     description:

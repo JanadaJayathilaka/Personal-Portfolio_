@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo, navLinks } from "@/data/portfolio-data";
 import { MagneticWrapper } from "@/components/motion/MotionPrimitives";
+import { MediumIcon } from "@/components/icons/MediumIcon";
 
 const Footer = () => (
   <footer className="relative py-12 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07] bg-background/60 backdrop-blur-md">
@@ -60,6 +61,17 @@ const Footer = () => (
               className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-white/20 transition-colors"
             >
               <Linkedin size={16} />
+            </a>
+          </MagneticWrapper>
+          <MagneticWrapper strength={0.25}>
+            <a
+              href={personalInfo.socialLinks.medium}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Medium"
+              className="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-muted-foreground hover:text-white hover:border-white/20 transition-colors"
+            >
+              <MediumIcon size={17} />
             </a>
           </MagneticWrapper>
           <MagneticWrapper strength={0.25}>
