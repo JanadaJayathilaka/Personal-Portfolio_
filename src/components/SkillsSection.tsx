@@ -1,99 +1,172 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import { skills, type Skill } from "@/data/portfolio-data";
+import {
+  SpotlightCard,
+  SectionHeader,
+} from "@/components/motion/MotionPrimitives";
 
 const categories = [
-  { key: "all", label: "All" },
+  { key: "all", label: "All Stack" },
   { key: "frontend", label: "Frontend" },
   { key: "backend", label: "Backend" },
-  { key: "tools", label: "Tools" },
+  { key: "tools", label: "Tools & AI" },
 ] as const;
 
-const SkillCard = ({ skill, index }: { skill: Skill; index: number }) => (
+// Icons that are pure black/dark on transparent SVGs benefit from a subtle light chip backing
+const DARK_ICONS = new Set(["GitHub", "LangChain", "LangGraph"]);
+
+const SkillIcon = ({ skill, size = "md" }: { skill: Skill; size?: "sm" | "md" }) => {
+  const isDark = DARK_ICONS.has(skill.name);
+  const dim = size === "sm" ? "w-5 h-5" : "w-8 h-8";
+  return (
+    <img
+      src={skill.icon}
+      alt={skill.name}
+      loading="lazy"
+      className={`${dim} object-contain transition-transform duration-300 group-hover:scale-110 ${
+        isDark ? "invert brightness-200" : ""
+      }`}
+    />
+  );
+};
+
+const SkillCard = ({ skill }: { skill: Skill }) => (
   <motion.div
-    className="glass-card glow-border rounded-xl p-6 flex flex-col items-center gap-3 group cursor-pointer"
-    initial={{ opacity: 0, scale: 0.8 }}
-    whileInView={{ opacity: 1, scale: 1 }}
-    viewport={{ once: true }}
-    transition={{ delay: index * 0.05, duration: 0.4 }}
-    whileHover={{
-      y: -8,
-      boxShadow: `0 0 30px ${skill.color}40`,
-    }}
+    layout
+    initial={{ opacity: 0, scale: 0.9, y: 12 }}
+    animate={{ opacity: 1, scale: 1, y: 0 }}
+    exit={{ opacity: 0, scale: 0.9, y: 8 }}
+    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
   >
-    <motion.div
-      className="w-14 h-14 rounded-lg flex items-center justify-center"
-      style={{ background: `${skill.color}15` }}
-      whileHover={{ rotate: [0, -10, 10, 0] }}
-      transition={{ duration: 0.5 }}
+    <SpotlightCard
+      spotlightColor={`${skill.color.replace(")", ", 0.25)").replace("hsl(", "hsla(")}`}
+      className="p-5 flex flex-col items-center justify-center gap-3.5 cursor-default hover:-translate-y-1 transition-transform duration-300"
     >
-      <img src={skill.icon} alt={skill.name} className="w-9 h-9" />
-    </motion.div>
-    <p className="font-heading text-sm font-semibold text-foreground">{skill.name}</p>
+      <div
+        className="w-14 h-14 rounded-2xl flex items-center justify-center border border-white/10 transition-all duration-300 group-hover:border-white/20"
+        style={{
+          background:
+            "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
+        }}
+      >
+        <SkillIcon skill={skill} />
+      </div>
+      <div className="text-center">
+        <p className="font-heading text-sm font-semibold text-foreground group-hover:text-white transition-colors">
+          {skill.name}
+        </p>
+        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70 mt-0.5">
+          {skill.category}
+        </p>
+      </div>
+    </SpotlightCard>
   </motion.div>
 );
 
+const MarqueeRow = ({
+  items,
+  reverse = false,
+}: {
+  items: Skill[];
+  reverse?: boolean;
+}) => {
+  const doubled = [...items, ...items];
+  return (
+    <div className="group relative flex overflow-hidden marquee-mask py-2">
+      <div
+        className={`flex gap-3.5 shrink-0 ${
+          reverse ? "animate-marquee-reverse" : "animate-marquee"
+        }`}
+      >
+        {doubled.map((skill, idx) => (
+          <div
+            key={`${skill.name}-${idx}`}
+            className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl glass-card border border-white/[0.08] shrink-0 hover:border-white/20 transition-colors"
+          >
+            <SkillIcon skill={skill} size="sm" />
+            <span className="font-heading text-xs sm:text-sm font-medium text-foreground/90 whitespace-nowrap">
+              {skill.name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const SkillsSection = () => {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const filtered = activeCategory === "all"
-    ? skills
-    : skills.filter((s) => s.category === activeCategory);
+  const filtered =
+    activeCategory === "all"
+      ? skills
+      : skills.filter((s) => s.category === activeCategory);
+
+  const half = Math.ceil(skills.length / 2);
+  const rowOne = skills.slice(0, half);
+  const rowTwo = skills.slice(half);
 
   return (
-    <section id="skills" className="section-padding relative" ref={ref}>
+    <section id="skills" className="section-padding relative overflow-hidden">
       <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <p className="text-primary font-body text-sm tracking-[0.2em] uppercase mb-2">
-            What I Work With
-          </p>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold gradient-text">
-            Skills & Technologies
-          </h2>
-        </motion.div>
+        <SectionHeader
+          index="02"
+          eyebrow="Tech Stack"
+          title="Skills & Technologies"
+          subtitle="A battle-tested toolkit spanning modern frontends, resilient backends, DevOps, and agentic AI."
+        />
 
-        {/* Category filter */}
-        <motion.div
-          className="flex justify-center gap-3 mb-12 flex-wrap"
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2 }}
-        >
-          {categories.map((cat) => (
-            <button
-              key={cat.key}
-              onClick={() => setActiveCategory(cat.key)}
-              className={`px-5 py-2 rounded-full font-body text-sm transition-all ${
-                activeCategory === cat.key
-                  ? "text-primary-foreground"
-                  : "glass-card text-muted-foreground hover:text-foreground"
-              }`}
-              style={
-                activeCategory === cat.key
-                  ? { background: "var(--gradient-primary)" }
-                  : {}
-              }
-            >
-              {cat.label}
-            </button>
-          ))}
-        </motion.div>
+        {/* Dual-Row Infinite Marquee */}
+        <div className="mb-14 space-y-2.5">
+          <MarqueeRow items={rowOne} />
+          <MarqueeRow items={rowTwo} reverse />
+        </div>
 
-        {/* Skills grid */}
+        {/* Animated Segmented Category Filter */}
+        <div className="flex justify-center mb-10">
+          <div className="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-2xl glass-card border border-white/[0.08]">
+            {categories.map((cat) => {
+              const active = activeCategory === cat.key;
+              return (
+                <button
+                  key={cat.key}
+                  onClick={() => setActiveCategory(cat.key)}
+                  className={`relative px-4 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors duration-200 ${
+                    active
+                      ? "text-white"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="skill-filter-pill"
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-xl -z-10 shadow-md"
+                      style={{ background: "var(--gradient-primary)" }}
+                    />
+                  )}
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Interactive Skills Grid */}
         <motion.div
-          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
           layout
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
         >
-          {filtered.map((skill, i) => (
-            <SkillCard key={skill.name} skill={skill} index={i} />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {filtered.map((skill) => (
+              <SkillCard key={skill.name} skill={skill} />
+            ))}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>
