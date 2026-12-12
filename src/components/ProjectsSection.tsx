@@ -17,6 +17,7 @@ import {
 const projectFilters = [
   { key: "all", label: "All Projects" },
   { key: "ai", label: "AI & Agents" },
+  { key: "data", label: "Data Engineering" },
   { key: "fullstack", label: "Full-Stack" },
   { key: "devops", label: "DevOps & Microservices" },
 ] as const;
@@ -50,8 +51,9 @@ const ProjectCard = ({
     >
       <SpotlightCard
         spotlightColor={spotlightColor}
-        className="h-full flex flex-col hover:-translate-y-1.5 transition-transform duration-300"
+        className="h-full hover:-translate-y-1.5 transition-transform duration-300"
       >
+        <div className="flex flex-col h-full">
         {/* Image Container */}
         <div
           onClick={() => onSelect(project)}
@@ -61,19 +63,23 @@ const ProjectCard = ({
             src={project.image}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            className={`w-full h-full transition-transform duration-700 ease-out group-hover:scale-105 ${
+              project.imageFit === "contain"
+                ? "object-contain p-8 bg-[#0b1220]"
+                : "object-cover"
+            }`}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent opacity-90" />
 
           {/* Top badges */}
           <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
             {project.featured ? (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-violet-500/25 border border-violet-400/40 text-violet-200 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-violet-500/25 border border-violet-400/40 text-violet-200 backdrop-blur-md">
                 <Sparkles size={11} />
                 Featured
               </span>
             ) : (
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-black/50 border border-white/10 text-white/80 backdrop-blur-md">
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider bg-black/50 border border-white/10 text-white/80 backdrop-blur-md">
                 {project.category}
               </span>
             )}
@@ -143,17 +149,18 @@ const ProjectCard = ({
             {project.tags.slice(0, 5).map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/[0.04] border border-white/[0.08] text-foreground/80"
+                className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/[0.04] border border-white/[0.08] text-foreground/80"
               >
                 {tag}
               </span>
             ))}
             {project.tags.length > 5 && (
-              <span className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-white/[0.04] border border-white/[0.08] text-cyan-400">
+              <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] border border-white/[0.08] text-cyan-400">
                 +{project.tags.length - 5}
               </span>
             )}
           </div>
+        </div>
         </div>
       </SpotlightCard>
     </motion.div>
@@ -270,13 +277,17 @@ const ProjectsSection = () => {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full ${
+                    selectedProject.imageFit === "contain"
+                      ? "object-contain p-8 bg-[#0b1220]"
+                      : "object-cover"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
               </div>
 
               <div className="p-6 sm:p-8 -mt-6 relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[11px] uppercase tracking-wider text-cyan-300 mb-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-semibold uppercase tracking-wider text-cyan-300 mb-3">
                   {selectedProject.category}
                 </div>
                 <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-3">
@@ -290,7 +301,7 @@ const ProjectsSection = () => {
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-lg text-xs font-mono bg-white/[0.05] border border-white/10 text-foreground/90"
+                      className="px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.05] border border-white/10 text-foreground/90"
                     >
                       {tag}
                     </span>

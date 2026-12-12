@@ -206,13 +206,11 @@ export const SectionHeader = ({
     >
       <div
         className={cn(
-          "inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] mb-4",
+          "inline-flex items-center px-3.5 py-1 rounded-full border border-white/10 bg-white/[0.03] mb-4",
           align === "center" ? "mx-auto" : ""
         )}
       >
-        <span className="font-mono text-xs text-cyan-400">{index}</span>
-        <span className="w-1 h-1 rounded-full bg-white/30" />
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300/90">
           {eyebrow}
         </span>
       </div>

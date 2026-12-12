@@ -33,7 +33,7 @@ export interface Skill {
   name: string;
   icon: string; // URL to SVG logo
   color: string; // HSL color for glow effect
-  category: "frontend" | "backend" | "tools" | "other";
+  category: "frontend" | "backend" | "data" | "devops" | "tools" | "other";
 }
 
 export const skills: Skill[] = [
@@ -72,6 +72,12 @@ export const skills: Skill[] = [
     name: "Tailwind CSS",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
     color: "hsl(198, 93%, 60%)",
+    category: "frontend",
+  },
+  {
+    name: "Electron",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/electron/electron-original.svg",
+    color: "hsl(195, 76%, 62%)",
     category: "frontend",
   },
   // Next.js removed per request
@@ -114,13 +120,102 @@ export const skills: Skill[] = [
     color: "hsl(120, 40%, 30%)",
     category: "backend",
   },
+  {
+    name: "Express.js",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",
+    color: "hsl(0, 0%, 75%)",
+    category: "backend",
+  },
+  {
+    name: "FastAPI",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/fastapi/fastapi-original.svg",
+    color: "hsl(168, 80%, 42%)",
+    category: "backend",
+  },
+  {
+    name: "C#",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg",
+    color: "hsl(268, 70%, 55%)",
+    category: "backend",
+  },
+  {
+    name: ".NET",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/dotnetcore/dotnetcore-original.svg",
+    color: "hsl(256, 75%, 60%)",
+    category: "backend",
+  },
 
+  // Data Engineering
+  {
+    name: "Apache Airflow",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apacheairflow/apacheairflow-original.svg",
+    color: "hsl(188, 94%, 48%)",
+    category: "data",
+  },
+  {
+    name: "Apache Kafka",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/apachekafka/apachekafka-original.svg",
+    color: "hsl(200, 15%, 70%)",
+    category: "data",
+  },
+  {
+    name: "Apache NiFi",
+    icon: "https://cdn.simpleicons.org/apachenifi/38BDF8",
+    color: "hsl(199, 89%, 60%)",
+    category: "data",
+  },
+
+  // DevOps & Cloud
+  {
+    name: "AWS",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+    color: "hsl(36, 100%, 50%)",
+    category: "devops",
+  },
+  {
+    name: "Google Cloud (GCP)",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg",
+    color: "hsl(217, 89%, 61%)",
+    category: "devops",
+  },
+  {
+    name: "Docker",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    color: "hsl(207, 82%, 54%)",
+    category: "devops",
+  },
   {
     name: "Jenkins",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg",
     color: "hsl(0, 0%, 20%)",
-    category: "tools",
+    category: "devops",
   },
+  {
+    name: "Nginx",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
+    color: "hsl(153, 60%, 35%)",
+    category: "devops",
+  },
+  {
+    name: "Linux",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg",
+    color: "hsl(45, 92%, 55%)",
+    category: "devops",
+  },
+  {
+    name: "Terraform",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg",
+    color: "hsl(262, 83%, 62%)",
+    category: "devops",
+  },
+  {
+    name: "Ansible",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg",
+    color: "hsl(0, 0%, 80%)",
+    category: "devops",
+  },
+
+  // AI & Tools
   {
     name: "LangChain",
     icon: "https://cdn.simpleicons.org/langchain",
@@ -134,29 +229,27 @@ export const skills: Skill[] = [
     category: "tools",
   },
   {
+    name: "PyTorch",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg",
+    color: "hsl(12, 85%, 55%)",
+    category: "tools",
+  },
+  {
+    name: "Hugging Face",
+    icon: "https://cdn.simpleicons.org/huggingface/FFD21E",
+    color: "hsl(48, 100%, 56%)",
+    category: "tools",
+  },
+  {
     name: "GitHub",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
     color: "hsl(0, 0%, 6%)",
     category: "tools",
   },
   {
-    name: "Nginx",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg",
-    color: "hsl(153, 60%, 35%)",
-    category: "tools",
-  },
-
-  // Tools
-  {
     name: "Git",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
     color: "hsl(10, 75%, 48%)",
-    category: "tools",
-  },
-  {
-    name: "Docker",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    color: "hsl(207, 82%, 54%)",
     category: "tools",
   },
   {
@@ -177,8 +270,9 @@ export interface Project {
   title: string;
   description: string;
   image: string; // URL to project screenshot
+  imageFit?: "cover" | "contain";
   tags: string[];
-  category: "ai" | "fullstack" | "devops";
+  category: "ai" | "fullstack" | "data" | "devops";
   featured?: boolean;
   liveUrl?: string;
   githubUrl?: string;
@@ -186,19 +280,6 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  {
-    title: "Meet AI - Customize Meeting with a AI Agent",
-    description:
-      "A full-stack SaaS AI Agent Platform for managing AI agents and video meetings, featuring real-time calls, authentication, automated transcripts, and AI-powered meeting summaries.",
-    image: "./meetai.jpg",
-    tags: ["NextJS", "React", "TypeScript", "Drizzle ORM", "PostgreSQL (Neon)", "Better Auth"],
-    category: "ai",
-    featured: true,
-    liveUrl: "https://meetai-agents-beta.vercel.app/",
-    githubUrl: "https://github.com/JanadaJayathilaka/meetai-agents",
-    color: "hsl(263, 90%, 66%)",
-  },
-
   {
     title: "Meet AI - Customize Meeting with a AI Agent",
     description:
@@ -223,6 +304,75 @@ export const projects: Project[] = [
     liveUrl: "https://text-to-speech-nextjs-seven.vercel.app/",
     githubUrl: "https://github.com/JanadaJayathilaka/Text-to-speech-nextjs",
     color: "hsl(188, 94%, 48%)",
+  },
+  {
+    title: "Operation Ledger-Mind — Financial Intelligence AI",
+    description:
+      "Enterprise financial QA & regulatory compliance system built on SEC Form 10-K filings, combining QLoRA fine-tuning (Qwen2.5-1.5B) with a multi-stage Hybrid RAG pipeline using Weaviate v4, BM25, Reciprocal Rank Fusion, and Cross-Encoder re-ranking.",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
+    tags: ["Python", "PyTorch", "QLoRA", "Hybrid RAG", "Weaviate", "Docker"],
+    category: "ai",
+    featured: true,
+    githubUrl:
+      "https://github.com/JanadaJayathilaka/Operation-Ledger-Mind-The-Financial-Intelligence-",
+    color: "hsl(160, 84%, 45%)",
+  },
+  {
+    title: "PulseTrack — Data Engineering Capstone",
+    description:
+      "Multi-source Data Warehousing & Engineering capstone implementing a Medallion Architecture (Raw → Bronze → Silver → Gold) that ingests PostgreSQL relational data, MongoDB CRM records, and real-time Kafka conversion streams orchestrated with Apache Airflow.",
+    image: "./pulsetrack-real.png",
+    tags: ["Apache Airflow", "PostgreSQL", "Kafka", "MongoDB", "Python", "Medallion Architecture"],
+    category: "data",
+    featured: true,
+    githubUrl: "https://github.com/JanadaJayathilaka/Data_eng_ABC_Hub_capstone",
+    color: "hsl(263, 90%, 66%)",
+  },
+  {
+    title: "AnyDesk Clone — Remote Desktop & Screen Share",
+    description:
+      "Cross-platform remote desktop and real-time screen-sharing application with remote mouse & keyboard control, built with Electron, React, TypeScript, Microsoft SignalR, and an ASP.NET Core C# backend.",
+    image: "./anydesk-icon-real.png",
+    imageFit: "contain",
+    tags: ["Electron", "React", "TypeScript", "C# / .NET", "SignalR", "Vite"],
+    category: "fullstack",
+    featured: true,
+    githubUrl: "https://github.com/JanadaJayathilaka/Anydesk-Clone",
+    color: "hsl(188, 94%, 48%)",
+  },
+  {
+    title: "Assignment Report Generator & Review Platform",
+    description:
+      "Full-stack role-based (RBAC) report generation and review workflow platform with interactive Recharts analytics, server-side pagination & filtering, Zod schema validation, and a MySQL + Express.js TypeScript backend.",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+    tags: ["React", "TypeScript", "Express.js", "MySQL", "Zustand", "Recharts"],
+    category: "fullstack",
+    githubUrl:
+      "https://github.com/JanadaJayathilaka/Assignment-Report-Generator",
+    color: "hsl(225, 90%, 62%)",
+  },
+  {
+    title: "ABC Hub — Apache Airflow ELT Pipeline",
+    description:
+      "End-to-end ELT pipeline built with Apache Airflow 2.7+ and PostgreSQL implementing a Bronze → Silver → Gold Medallion Architecture with dataset triggers, atomic deduplication, and an analytics-ready Star Schema featuring SCD Type 2 dimensions.",
+    image:
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
+    tags: ["Apache Airflow", "PostgreSQL", "Python", "Star Schema", "SCD Type 2", "ELT"],
+    category: "data",
+    githubUrl: "https://github.com/JanadaJayathilaka/Data_eng_ABC_Hub_Airflow_2",
+    color: "hsl(225, 90%, 62%)",
+  },
+  {
+    title: "Data Warehouse Design with Apache NiFi",
+    description:
+      "Centralized enterprise Data Warehouse and automated ETL pipeline built with Apache NiFi and PostgreSQL, using dimensional fact-and-dimension modeling to power BI dashboards, revenue analytics, and historical reporting.",
+    image: "./nifi-dw-real.png",
+    tags: ["Apache NiFi", "PostgreSQL", "PL/pgSQL", "Dimensional Modeling", "ETL"],
+    category: "data",
+    githubUrl: "https://github.com/JanadaJayathilaka/Data_Warehouse_Design-Apache_nifi",
+    color: "hsl(160, 84%, 45%)",
   },
   {
     title: "AI MultiAgent Travel Workflow",

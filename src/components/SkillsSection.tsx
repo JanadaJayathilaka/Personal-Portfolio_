@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { skills, type Skill } from "@/data/portfolio-data";
 import {
@@ -10,11 +10,22 @@ const categories = [
   { key: "all", label: "All Stack" },
   { key: "frontend", label: "Frontend" },
   { key: "backend", label: "Backend" },
-  { key: "tools", label: "Tools & AI" },
+  { key: "data", label: "Data Eng" },
+  { key: "devops", label: "DevOps & Cloud" },
+  { key: "tools", label: "AI & Tools" },
 ] as const;
 
-// Icons that are pure black/dark on transparent SVGs benefit from a subtle light chip backing
-const DARK_ICONS = new Set(["GitHub", "LangChain", "LangGraph"]);
+const CATEGORY_LABELS: Record<Skill["category"], string> = {
+  frontend: "Frontend",
+  backend: "Backend",
+  data: "Data Eng",
+  devops: "DevOps & Cloud",
+  tools: "AI & Tools",
+  other: "Other",
+};
+
+// Icons that are pure black/dark on transparent SVGs benefit from inversion on dark cards
+const DARK_ICONS = new Set(["GitHub", "LangChain", "LangGraph", "Express.js", "Apache Kafka", "Ansible"]);
 
 const SkillIcon = ({ skill, size = "md" }: { skill: Skill; size?: "sm" | "md" }) => {
   const isDark = DARK_ICONS.has(skill.name);
@@ -31,34 +42,38 @@ const SkillIcon = ({ skill, size = "md" }: { skill: Skill; size?: "sm" | "md" })
   );
 };
 
-const SkillCard = ({ skill }: { skill: Skill }) => (
+const SkillCard = ({ skill, index }: { skill: Skill; index: number }) => (
   <motion.div
-    layout
-    initial={{ opacity: 0, scale: 0.9, y: 12 }}
+    initial={{ opacity: 0, scale: 0.92, y: 12 }}
     animate={{ opacity: 1, scale: 1, y: 0 }}
-    exit={{ opacity: 0, scale: 0.9, y: 8 }}
-    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+    transition={{
+      delay: Math.min(index * 0.03, 0.25),
+      duration: 0.3,
+      ease: [0.22, 1, 0.36, 1],
+    }}
   >
     <SpotlightCard
       spotlightColor={`${skill.color.replace(")", ", 0.25)").replace("hsl(", "hsla(")}`}
-      className="p-5 flex flex-col items-center justify-center gap-3.5 cursor-default hover:-translate-y-1 transition-transform duration-300"
+      className="p-5 h-full cursor-default hover:-translate-y-1 transition-transform duration-300"
     >
-      <div
-        className="w-14 h-14 rounded-2xl flex items-center justify-center border border-white/10 transition-all duration-300 group-hover:border-white/20"
-        style={{
-          background:
-            "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
-        }}
-      >
-        <SkillIcon skill={skill} />
-      </div>
-      <div className="text-center">
-        <p className="font-heading text-sm font-semibold text-foreground group-hover:text-white transition-colors">
-          {skill.name}
-        </p>
-        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground/70 mt-0.5">
-          {skill.category}
-        </p>
+      <div className="flex flex-col items-center justify-center gap-3.5 h-full text-center">
+        <div
+          className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center border border-white/10 transition-all duration-300 group-hover:border-white/20"
+          style={{
+            background:
+              "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
+          }}
+        >
+          <SkillIcon skill={skill} />
+        </div>
+        <div className="text-center">
+          <p className="font-heading text-sm font-semibold text-foreground group-hover:text-white transition-colors">
+            {skill.name}
+          </p>
+          <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70 mt-0.5">
+            {CATEGORY_LABELS[skill.category]}
+          </p>
+        </div>
       </div>
     </SpotlightCard>
   </motion.div>
@@ -158,16 +173,14 @@ const SkillsSection = () => {
         </div>
 
         {/* Interactive Skills Grid */}
-        <motion.div
-          layout
+        <div
+          key={activeCategory}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
         >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+          {filtered.map((skill, i) => (
+            <SkillCard key={skill.name} skill={skill} index={i} />
+          ))}
+        </div>
       </div>
     </section>
   );

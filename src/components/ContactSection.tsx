@@ -117,38 +117,37 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
           >
             {contactDetails.map((item) => (
-              <SpotlightCard
-                key={item.key}
-                className="p-5 flex items-center justify-between gap-4"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
-                    <item.icon size={20} className={item.color} />
+              <SpotlightCard key={item.key} className="p-5">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                      <item.icon size={20} className={item.color} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        {item.title}
+                      </p>
+                      <p className="text-sm sm:text-base font-medium text-foreground truncate">
+                        {item.value}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                      {item.title}
-                    </p>
-                    <p className="text-sm sm:text-base font-medium text-foreground truncate">
-                      {item.value}
-                    </p>
-                  </div>
-                </div>
 
-                {item.copyable && (
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(item.key, item.value)}
-                    aria-label={`Copy ${item.title}`}
-                    className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white hover:border-white/25 transition-colors shrink-0"
-                  >
-                    {copiedKey === item.key ? (
-                      <Check size={15} className="text-emerald-400" />
-                    ) : (
-                      <Copy size={15} />
-                    )}
-                  </button>
-                )}
+                  {item.copyable && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(item.key, item.value)}
+                      aria-label={`Copy ${item.title}`}
+                      className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white hover:border-white/25 transition-colors shrink-0"
+                    >
+                      {copiedKey === item.key ? (
+                        <Check size={15} className="text-emerald-400" />
+                      ) : (
+                        <Copy size={15} />
+                      )}
+                    </button>
+                  )}
+                </div>
               </SpotlightCard>
             ))}
 
@@ -184,7 +183,7 @@ const ContactSection = () => {
               <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2 block">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
                       Name
                     </label>
                     <input
@@ -195,7 +194,7 @@ const ContactSection = () => {
                     />
                   </div>
                   <div>
-                    <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2 block">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
                       Email
                     </label>
                     <input
@@ -209,7 +208,7 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2 block">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
                     Subject
                   </label>
                   <input
@@ -221,7 +220,7 @@ const ContactSection = () => {
                 </div>
 
                 <div>
-                  <label className="font-mono text-xs uppercase tracking-wider text-muted-foreground mb-2 block">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2 block">
                     Message
                   </label>
                   <textarea

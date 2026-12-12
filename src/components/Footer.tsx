@@ -20,7 +20,7 @@ const Footer = () => (
             <p className="font-heading font-semibold text-sm text-white leading-tight">
               {personalInfo.name}
             </p>
-            <p className="font-mono text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {personalInfo.title}
             </p>
           </div>
@@ -100,7 +100,7 @@ const Footer = () => (
         <MagneticWrapper strength={0.25}>
           <a
             href="#home"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl glass-card text-xs font-mono text-muted-foreground hover:text-white hover:border-white/20 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl glass-card text-xs font-medium text-muted-foreground hover:text-white hover:border-white/20 transition-colors"
           >
             Back to top
             <ArrowUp size={13} className="text-cyan-400" />

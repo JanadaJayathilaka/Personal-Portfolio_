@@ -117,7 +117,7 @@ const HeroSection = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" />
             </span>
-            <span className="font-mono text-xs text-muted-foreground tracking-wide">
+            <span className="text-xs font-medium text-muted-foreground tracking-wide">
               {personalInfo.availability}
             </span>
           </motion.div>
@@ -152,9 +152,8 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.42, duration: 0.5 }}
-            className="h-9 sm:h-10 mb-5 flex items-center justify-center lg:justify-start gap-2.5"
+            className="h-9 sm:h-10 mb-5 flex items-center justify-center lg:justify-start"
           >
-            <span className="font-mono text-sm text-cyan-400">&gt;_</span>
             <div className="relative h-8 overflow-hidden flex items-center">
               <AnimatePresence mode="wait">
                 <motion.span
@@ -290,13 +289,10 @@ const HeroSection = () => {
                     <p className="font-heading text-sm font-semibold text-white">
                       {personalInfo.name}
                     </p>
-                    <p className="font-mono text-[11px] text-cyan-300/90">
+                    <p className="text-xs text-cyan-300/90">
                       {personalInfo.location}
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-md border border-white/15 font-mono text-[11px] text-white">
-                    v2.0
-                  </span>
                 </div>
               </div>
             </div>
@@ -315,7 +311,7 @@ const HeroSection = () => {
                 <p className="font-heading text-xs font-semibold text-white leading-tight">
                   AI &amp; Agents
                 </p>
-                <p className="font-mono text-[10px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   LangGraph · RAG
                 </p>
               </div>
@@ -340,7 +336,7 @@ const HeroSection = () => {
                 <p className="font-heading text-xs font-semibold text-white leading-tight">
                   Full-Stack
                 </p>
-                <p className="font-mono text-[10px] text-muted-foreground">
+                <p className="text-[11px] text-muted-foreground">
                   React · Spring · Node
                 </p>
               </div>
@@ -373,7 +369,7 @@ const HeroSection = () => {
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
       >
-        <span className="font-mono text-[10px] uppercase tracking-[0.25em]">
+        <span className="text-[10px] font-medium uppercase tracking-[0.22em]">
           Scroll
         </span>
         <motion.div
